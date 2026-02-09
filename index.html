@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Valentine ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ff6b8b, #ff8e9e, #ffafbd);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            color: #fff;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .heart-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 20px;
+            animation: float 5s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            color: #fff;
+        }
+        
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            font-weight: 300;
+            color: #fff9fb;
+        }
+        
+        .message-box {
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            text-align: left;
+            line-height: 1.6;
+            font-size: 1.1rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .interactive-area {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px dashed rgba(255, 255, 255, 0.4);
+            min-height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        
+        .interactive-area:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.02);
+        }
+        
+        .interactive-area:active {
+            transform: scale(0.98);
+        }
+        
+        .tap-instruction {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .tap-icon {
+            font-size: 2.5rem;
+            animation: pulse 1.5s infinite;
+            margin-bottom: 10px;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .secret-message {
+            display: none;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ff0066;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            margin-top: 15px;
+        }
+        
+        .love-button {
+            background: linear-gradient(to right, #ff3366, #ff6699);
+            border: none;
+            border-radius: 50px;
+            padding: 16px 40px;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(255, 51, 102, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            margin-top: 20px;
+        }
+        
+        .love-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(255, 51, 102, 0.6);
+        }
+        
+        .love-button:active {
+            transform: translateY(0);
+        }
+        
+        .heart-icon {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .counter {
+            margin-top: 25px;
+            font-size: 1.1rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: inline-block;
+        }
+        
+        .footer {
+            margin-top: 25px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.3rem;
+            }
+            
+            .message-box {
+                padding: 15px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="heart-bg" id="heartBackground"></div>
+        
+        <h1>Happy Valentine's Day! ❤️</h1>
+        <h2>For the most amazing girlfriend in the world</h2>
+        
+        <div class="message-box">
+            <p>My dearest love,</p>
+            <p>Every moment with you feels like a beautiful dream. You light up my world in ways I never imagined possible. Today and every day, I want you to know how incredibly special you are to me.</p>
+            <p>You are my sunshine, my happiness, and my greatest blessing. I love you more than words can express.</p>
+            <p style="text-align: right; margin-top: 15px;">Forever yours,<br><strong>[Mayank]</strong></p>
+        </div>
+        
+        <div class="interactive-area" id="interactiveArea">
+            <div class="tap-icon">👆</div>
+            <div class="tap-instruction">Tap here for a special surprise!</div>
+            <div class="secret-message" id="secretMessage">
+                You are the most beautiful person in my world! 💖
+            </div>
+        </div>
+        
+        <button class="love-button" id="loveButton">
+            <i class="fas fa-heart heart-icon"></i> 
+            Click for Love!
+        </button>
+        
+        <div class="counter">
+            Hearts sent: <span id="heartCounter">0</span> ❤️
+        </div>
+        
+        <div class="footer">
+            Made with <i class="fas fa-heart" style="color:#ff3366;"></i> for my forever Valentine
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts background
+        const heartBg = document.getElementById('heartBackground');
+        const hearts = ['❤️', '💖', '💕', '💗', '💓', '💞', '💘'];
+        
+        for (let i = 0; i < 25; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = `${Math.random() * 100}%`;
+            heart.style.top = `${Math.random() * 100}%`;
+            heart.style.fontSize = `${Math.random() * 15 + 15}px`;
+            heart.style.animationDuration = `${Math.random() * 3 + 4}s`;
+            heart.style.animationDelay = `${Math.random() * 2}s`;
+            heartBg.appendChild(heart);
+        }
+        
+        // Interactive area click event
+        const interactiveArea = document.getElementById('interactiveArea');
+        const secretMessage = document.getElementById('secretMessage');
+        const loveButton = document.getElementById('loveButton');
+        const heartCounter = document.getElementById('heartCounter');
+        
+        let tapCount = 0;
+        let heartCount = 0;
+        const messages = [
+            "You make every day brighter! ☀️",
+            "Your smile is my favorite thing 😊",
+            "I'm so lucky to have you 💫",
+            "My love for you grows every day 🌹",
+            "You're my happily ever after 💕",
+            "Thinking of you makes me smile 😍",
+            "You're my dream come true ✨",
+            "My heart beats only for you 💓"
+        ];
+        
+        interactiveArea.addEventListener('click', function() {
+            tapCount++;
+            
+            // Show secret message
+            secretMessage.style.display = 'block';
+            
+            // Change message after first few taps
+            if (tapCount <= messages.length) {
+                secretMessage.textContent = messages[tapCount - 1];
+            } else {
+                secretMessage.textContent = "I love you more than anything! 💖";
+            }
+            
+            // Create a burst of hearts
+            createHeartBurst(interactiveArea);
+            
+            // Change background color slightly
+            const hue = Math.floor(Math.random() * 30) + 330;
+            document.body.style.background = `linear-gradient(135deg, hsl(${hue}, 100%, 70%), hsl(${hue + 20}, 100%, 75%), hsl(${hue + 40}, 100%, 80%))`;
+        });
+        
+        // Love button click event
+        loveButton.addEventListener('click', function() {
+            heartCount++;
+            heartCounter.textContent = heartCount;
+            
+            // Animate the button
+            loveButton.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                loveButton.style.transform = 'scale(1)';
+            }, 150);
+            
+            // Create floating hearts from button
+            createHeartBurst(loveButton);
+            
+            // Change button text occasionally
+            if (heartCount % 5 === 0) {
+                const buttonTexts = [
+                    "You're amazing! 💖",
+                    "I adore you! 😍",
+                    "My heart is yours! 💕",
+                    "So in love with you! 💘",
+                    "Forever together! 💑"
+                ];
+                const randomText = buttonTexts[Math.floor(Math.random() * buttonTexts.length)];
+                loveButton.innerHTML = `<i class="fas fa-heart heart-icon"></i> ${randomText}`;
+                
+                // Reset after 3 seconds
+                setTimeout(() => {
+                    loveButton.innerHTML = `<i class="fas fa-heart heart-icon"></i> Click for Love!`;
+                }, 3000);
+            }
+        });
+        
+        // Function to create a burst of hearts
+        function createHeartBurst(element) {
+            const rect = element.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            
+            for (let i = 0; i < 12; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.position = 'fixed';
+                heart.style.fontSize = '25px';
+                heart.style.left = `${centerX}px`;
+                heart.style.top = `${centerY}px`;
+                heart.style.zIndex = '1000';
+                heart.style.pointerEvents = 'none';
+                heart.style.transform = 'translate(-50%, -50%)';
+                heart.style.opacity = '1';
+                document.body.appendChild(heart);
+                
+                // Animate heart
+                const angle = (i / 12) * Math.PI * 2;
+                const distance = 100 + Math.random() * 50;
+                const targetX = centerX + Math.cos(angle) * distance;
+                const targetY = centerY + Math.sin(angle) * distance;
+                
+                const animation = heart.animate([
+                    { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
+                    { transform: `translate(${targetX - centerX}px, ${targetY - centerY}px) scale(0.5)`, opacity: 0 }
+                ], {
+                    duration: 1000 + Math.random() * 500,
+                    easing: 'cubic-bezier(0.2, 0, 0.8, 1)'
+                });
+                
+                animation.onfinish = () => heart.remove();
+            }
+        }
+        
+        // Add a double-tap event for mobile
+        let lastTap = 0;
+        document.addEventListener('touchend', function(event) {
+            const currentTime = new Date().getTime();
+            const tapLength = currentTime - lastTap;
+            if (tapLength < 500 && tapLength > 0) {
+                // Double tap detected - create hearts at tap location
+                createHeartBurst({ 
+                    getBoundingClientRect: () => ({
+                        left: event.changedTouches[0].clientX,
+                        top: event.changedTouches[0].clientY,
+                        width: 0,
+                        height: 0
+                    })
+                });
+            }
+            lastTap = currentTime;
+        });
+        
+        // Initial animation on load
+        window.addEventListener('load', function() {
+            document.querySelector('.container').style.opacity = '0';
+            document.querySelector('.container').style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                document.querySelector('.container').style.transition = 'opacity 1s, transform 1s';
+                document.querySelector('.container').style.opacity = '1';
+                document.querySelector('.container').style.transform = 'translateY(0)';
+            }, 300);
+        });
+    </script>
+</body>
+</html>
